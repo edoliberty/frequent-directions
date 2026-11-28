@@ -3,7 +3,6 @@ from numpy import zeros, sqrt, dot, diag
 from numpy.linalg import svd, LinAlgError
 from scipy.linalg import svd as scipy_svd
 
-from matrixSketcherBase import MatrixSketcherBase
 
 class FrequentDirections:
     def __init__(self , d, ell):
@@ -36,6 +35,8 @@ class FrequentDirections:
             self.nextZeroRow = len(s)
          
     def get(self):
+        if self.nextZeroRow > self.ell:
+            self.__rotate__()
         return self._sketch[:self.ell,:]
     
 if __name__=='__main__':
